@@ -10,29 +10,49 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.SettingsController"
       alignment="CENTER"
-      spacing="20"
-      prefWidth="400"
-      prefHeight="300"
+      spacing="15"
+      prefWidth="420"
+      prefHeight="430"
       style="-fx-background-color: #172438;">
 
     <padding>
-        <Insets top="30" right="30" bottom="30" left="30"/>
+        <Insets top="30" right="35" bottom="30" left="35"/>
     </padding>
 
-    <Label text="Parkolási díj beállítása"
-           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    <Label text="Parkoló beállítások"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
 
-    <Label fx:id="currentPriceLabel"
-           text="Jelenlegi óradíj: 0 Ft"
-           style="-fx-font-size: 16px; -fx-text-fill: #AABBD0;"/>
+    <VBox spacing="7">
+        <Label text="Óradíj (Ft / óra)"
+               style="-fx-text-fill: #AABBD0;"/>
 
-    <TextField fx:id="priceField"
-               promptText="Új óradíj (Ft)"
-               prefHeight="40"/>
+        <TextField fx:id="priceField"
+                   promptText="Óradíj"
+                   prefHeight="40"/>
+    </VBox>
+
+    <VBox spacing="7">
+        <Label text="Összes parkolóhely"
+               style="-fx-text-fill: #AABBD0;"/>
+
+        <TextField fx:id="parkingSpaceField"
+                   promptText="Parkolóhelyek száma"
+                   prefHeight="40"/>
+    </VBox>
+
+    <VBox spacing="7">
+        <Label text="Mozgáskorlátozott helyek"
+               style="-fx-text-fill: #AABBD0;"/>
+
+        <TextField fx:id="disabilitySpaceField"
+                   promptText="Mozgáskorlátozott helyek"
+                   prefHeight="40"/>
+    </VBox>
 
     <Button text="Mentés"
-            onAction="#savePrice"
-            prefWidth="150"
-            style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            onAction="#saveSettings"
+            prefWidth="180"
+            prefHeight="45"
+            style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
 </VBox>
