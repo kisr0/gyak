@@ -62,7 +62,6 @@ public class DashboardController {
         stage.setResizable(false);
         stage.showAndWait();
 
-        // Frissítjük az adatokat az ablak bezárása után
         loadDashboard();
     }
 
@@ -83,6 +82,29 @@ public class DashboardController {
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.initOwner(companyNameLabel.getScene().getWindow());
         stage.setScene(scene);
+        stage.showAndWait();
+
+        loadDashboard();
+    }
+
+    @FXML
+    private void openSettings() throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/settings.fxml")
+        );
+
+        Scene scene = new Scene(loader.load());
+
+        SettingsController controller = loader.getController();
+        controller.setCompany(company);
+
+        Stage stage = new Stage();
+        stage.setTitle("Beállítások");
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.initOwner(companyNameLabel.getScene().getWindow());
+        stage.setScene(scene);
+        stage.setResizable(false);
         stage.showAndWait();
 
         loadDashboard();
@@ -122,7 +144,9 @@ public class DashboardController {
             statement.setInt(1, company.getId());
 
             try (ResultSet result = statement.executeQuery()) {
+
                 if (result.next()) {
+
                     int occupied = result.getInt(1);
                     int free = company.getParkingspaceNum() - occupied;
 
@@ -137,7 +161,9 @@ public class DashboardController {
             }
 
         } catch (SQLException e) {
+
             e.printStackTrace();
+
             occupiedSpacesLabel.setText("Hiba");
             freeSpacesLabel.setText("Hiba");
         }
