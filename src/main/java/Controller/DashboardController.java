@@ -110,6 +110,27 @@ public class DashboardController {
         loadDashboard();
     }
 
+    @FXML
+    private void openDiscounts() throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/discount.fxml")
+        );
+
+        Scene scene = new Scene(loader.load());
+
+        DiscountController controller = loader.getController();
+        controller.setCompany(company);
+
+        Stage stage = new Stage();
+        stage.setTitle("Kedvezmények");
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.initOwner(companyNameLabel.getScene().getWindow());
+        stage.setScene(scene);
+        stage.setResizable(false);
+        stage.showAndWait();
+    }
+
     private void loadDashboard() {
 
         if (company == null) {
