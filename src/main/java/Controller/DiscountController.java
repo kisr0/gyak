@@ -27,7 +27,6 @@ public class DiscountController {
     private Label discountedPriceLabel;
 
     private Company company;
-    private int carId = -1;
 
     public void setCompany(Company company) {
         this.company = company;
@@ -36,71 +35,32 @@ public class DiscountController {
                 company.getPricePHour() + " Ft / óra"
         );
 
-        discountedPriceLabel.setText(
-                company.getPricePHour() + " Ft / óra"
-        );
+        calculateDiscount();
     }
 
     @FXML
     private void searchCar() {
 
-        String plate = licensePlateField.getText().trim();
+        String plate = licensePlateField.getText().trim().toUpperCase();
 
         if (plate.isEmpty()) {
             showAlert("Hiba", "Írd be a rendszámot!");
             return;
         }
 
-        String sql = """
-                SELECT id
-                FROM cars
-                WHERE UPPER(licenseplate) = UPPER(?)
-                """;
+        // Nem keresünk a cars táblában!
+        // Közvetlenül a kedvezmények között keresünk.
 
-        try (Connection connection = Database.connect();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
-
-            statement.setString(1, plate);
-
-            try (ResultSet result = statement.executeQuery()) {
-
-                if (result.next()) {
-
-                    carId = result.getInt("id");
-
-                    loadDiscount();
-                    calculateDiscount();
-
-                } else {
-
-                    carId = -1;
-                    discountField.clear();
-
-                    discountedPriceLabel.setText(
-                            company.getPricePHour() + " Ft / óra"
-                    );
-
-                    showAlert(
-                            "Nincs találat",
-                            "Ez a rendszám még nincs nyilvántartva!"
-                    );
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            showAlert("Adatbázishiba", e.getMessage());
-        }
+        loadDiscount(plate);
     }
 
-    private void loadDiscount() {
+    private void loadDiscount(String plate) {
 
         String sql = """
-                SELECT discount_percent
+                SELECT discount_amount
                 FROM car_discounts
                 WHERE company_id = ?
-                AND car_id = ?
+                AND UPPER(plate_number) = UPPER(?)
                 """;
 
         try (Connection connection = Database.connect();
@@ -108,7 +68,7 @@ public class DiscountController {
                      connection.prepareStatement(sql)) {
 
             statement.setInt(1, company.getId());
-            statement.setInt(2, carId);
+            statement.setString(2, plate);
 
             try (ResultSet result = statement.executeQuery()) {
 
@@ -116,7 +76,7 @@ public class DiscountController {
 
                     discountField.setText(
                             String.valueOf(
-                                    result.getDouble("discount_percent")
+                                    result.getDouble("discount_amount")
                             )
                     );
 
@@ -125,6 +85,8 @@ public class DiscountController {
                     discountField.clear();
                 }
             }
+
+            calculateDiscount();
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -147,18 +109,25 @@ public class DiscountController {
                     ? 0
                     : Double.parseDouble(value.replace(",", "."));
 
-            if (discount < 0 || discount > 100) {
+            double originalPrice = company.getPricePHour();
+
+            if (discount < 0 || discount > originalPrice) {
                 discountedPriceLabel.setText("Érvénytelen érték");
                 return;
             }
 
-            double originalPrice = company.getPricePHour();
+            double newPrice = originalPrice - discount;
 
-            double newPrice =
-                    originalPrice * (100 - discount) / 100;
+            double percentage = originalPrice > 0
+                    ? (discount / originalPrice) * 100
+                    : 0;
 
             discountedPriceLabel.setText(
-                    String.format("%.2f Ft / óra", newPrice)
+                    String.format(
+                            "%.2f Ft / óra (%.2f%% kedvezmény)",
+                            newPrice,
+                            percentage
+                    )
             );
 
         } catch (NumberFormatException e) {
@@ -170,8 +139,14 @@ public class DiscountController {
     @FXML
     private void saveDiscount() {
 
-        if (carId == -1) {
-            showAlert("Hiba", "Először keress meg egy rendszámot!");
+        if (company == null) {
+            return;
+        }
+
+        String plate = licensePlateField.getText().trim().toUpperCase();
+
+        if (plate.isEmpty()) {
+            showAlert("Hiba", "Írd be a rendszámot!");
             return;
         }
 
@@ -181,20 +156,22 @@ public class DiscountController {
                     discountField.getText().trim().replace(",", ".")
             );
 
-            if (discount < 0 || discount > 100) {
+            double originalPrice = company.getPricePHour();
+
+            if (discount < 0 || discount > originalPrice) {
                 showAlert(
                         "Hiba",
-                        "A kedvezmény 0 és 100 százalék között lehet!"
+                        "A kedvezmény nem lehet kisebb 0 Ft-nál vagy nagyobb az óradíjnál!"
                 );
                 return;
             }
 
             String sql = """
                     INSERT INTO car_discounts
-                    (company_id, car_id, discount_percent)
+                    (company_id, plate_number, discount_amount)
                     VALUES (?, ?, ?)
-                    ON CONFLICT(company_id, car_id)
-                    DO UPDATE SET discount_percent = excluded.discount_percent
+                    ON CONFLICT(company_id, plate_number)
+                    DO UPDATE SET discount_amount = excluded.discount_amount
                     """;
 
             try (Connection connection = Database.connect();
@@ -202,7 +179,7 @@ public class DiscountController {
                          connection.prepareStatement(sql)) {
 
                 statement.setInt(1, company.getId());
-                statement.setInt(2, carId);
+                statement.setString(2, plate);
                 statement.setDouble(3, discount);
 
                 statement.executeUpdate();
@@ -211,11 +188,13 @@ public class DiscountController {
                         "Siker",
                         "A kedvezmény sikeresen mentve!"
                 );
+
+                calculateDiscount();
             }
 
         } catch (NumberFormatException e) {
 
-            showAlert("Hiba", "Adj meg egy érvényes százalékot!");
+            showAlert("Hiba", "Adj meg egy érvényes Ft összeget!");
 
         } catch (SQLException e) {
 
@@ -227,15 +206,17 @@ public class DiscountController {
     @FXML
     private void deleteDiscount() {
 
-        if (carId == -1) {
-            showAlert("Hiba", "Először keress meg egy rendszámot!");
+        String plate = licensePlateField.getText().trim().toUpperCase();
+
+        if (plate.isEmpty()) {
+            showAlert("Hiba", "Írd be a rendszámot!");
             return;
         }
 
         String sql = """
                 DELETE FROM car_discounts
                 WHERE company_id = ?
-                AND car_id = ?
+                AND UPPER(plate_number) = UPPER(?)
                 """;
 
         try (Connection connection = Database.connect();
@@ -243,7 +224,7 @@ public class DiscountController {
                      connection.prepareStatement(sql)) {
 
             statement.setInt(1, company.getId());
-            statement.setInt(2, carId);
+            statement.setString(2, plate);
 
             int deleted = statement.executeUpdate();
 
@@ -254,7 +235,7 @@ public class DiscountController {
                     "Kedvezmény törlése",
                     deleted > 0
                             ? "A kedvezmény törölve!"
-                            : "Ehhez az autóhoz nem volt kedvezmény."
+                            : "Ehhez a rendszámhoz nem volt kedvezmény."
             );
 
         } catch (SQLException e) {
