@@ -92,26 +92,36 @@
 
     </GridPane>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
 
         <Button text="Autó behajtása"
                 onAction="#openEntry"
                 prefHeight="45"
-                prefWidth="180"
+                prefWidth="160"
                 style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
         <Button text="Rendszám kereső"
                 onAction="#openSearch"
                 prefHeight="45"
-                prefWidth="180"
+                prefWidth="160"
                 style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
         <Button text="Beállítások"
                 onAction="#openSettings"
                 prefHeight="45"
-                prefWidth="180"
+                prefWidth="160"
                 style="-fx-background-color: #64748B; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+        <Button text="Kedvezmények"
+                onAction="#openDiscounts"
+                prefHeight="45"
+                prefWidth="160"
+                style="-fx-background-color: #8B5CF6; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
     </HBox>
 
 </VBox>
+
+
+        </VBox>
