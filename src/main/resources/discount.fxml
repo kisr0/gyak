@@ -41,11 +41,11 @@
     </VBox>
 
     <VBox spacing="7">
-        <Label text="Kedvezmény (%)"
+        <Label text="Kedvezmény (Ft)"
                style="-fx-text-fill: #AABBD0;"/>
 
         <TextField fx:id="discountField"
-                   promptText="Például: 50"
+                   promptText="Például: 100"
                    prefHeight="40"
                    onKeyReleased="#calculateDiscount"/>
     </VBox>
@@ -64,8 +64,9 @@
                style="-fx-text-fill: #AABBD0;"/>
 
         <Label fx:id="discountedPriceLabel"
-               text="0 Ft / óra"
-               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #34D399;"/>
+               text="0 Ft / óra (0% kedvezmény)"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #34D399;"
+               wrapText="true"/>
     </VBox>
 
     <HBox spacing="12">
