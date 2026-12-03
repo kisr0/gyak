@@ -14,8 +14,8 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.SearchController"
       spacing="20"
-      prefWidth="850"
-      prefHeight="550"
+      prefWidth="1250"
+      prefHeight="600"
       style="-fx-background-color: #172438;">
 
     <padding>
@@ -32,17 +32,52 @@
 
     <TableView fx:id="parkingTable" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="plateColumn" text="Rendszám" prefWidth="120"/>
-            <TableColumn fx:id="nationalityColumn" text="Nemzetiség" prefWidth="90"/>
-            <TableColumn fx:id="colorColumn" text="Szín" prefWidth="80"/>
-            <TableColumn fx:id="checkInColumn" text="Behajtás" prefWidth="140"/>
-            <TableColumn fx:id="checkOutColumn" text="Kihajtás" prefWidth="140"/>
-            <TableColumn fx:id="durationColumn" text="Bent töltött idő" prefWidth="130"/>
-            <TableColumn fx:id="statusColumn" text="Státusz" prefWidth="100"/>
+
+            <TableColumn fx:id="plateColumn"
+                         text="Rendszám"
+                         prefWidth="105"/>
+
+            <TableColumn fx:id="nationalityColumn"
+                         text="Nemzetiség"
+                         prefWidth="85"/>
+
+            <TableColumn fx:id="colorColumn"
+                         text="Szín"
+                         prefWidth="65"/>
+
+            <TableColumn fx:id="checkInColumn"
+                         text="Behajtás"
+                         prefWidth="135"/>
+
+            <TableColumn fx:id="checkOutColumn"
+                         text="Kihajtás"
+                         prefWidth="135"/>
+
+            <TableColumn fx:id="durationColumn"
+                         text="Bent töltött idő"
+                         prefWidth="115"/>
+
+            <TableColumn fx:id="statusColumn"
+                         text="Státusz"
+                         prefWidth="95"/>
+
+            <TableColumn fx:id="discountColumn"
+                         text="Kedvezmény"
+                         prefWidth="125"/>
+
+            <TableColumn fx:id="discountedHourlyRateColumn"
+                         text="Kedvezményes óradíj"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="currentCostColumn"
+                         text="Eddigi fizetendő"
+                         prefWidth="140"/>
+
         </columns>
     </TableView>
 
     <HBox alignment="CENTER_LEFT" spacing="15">
+
         <Button text="Kijelölt jármű kihajtatása"
                 onAction="#handleCheckOut"
                 prefHeight="38"
@@ -55,6 +90,7 @@
                 prefWidth="120"
                 prefHeight="38"
                 style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
     </HBox>
 
 </VBox>
