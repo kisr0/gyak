@@ -12,11 +12,14 @@ public class ParkingRecord {
     private final String discount;
     private final String discountedHourlyRate;
     private final String currentCost;
+    private final String vehicleType;
 
+    // ÚJ konstruktor jármű típussal
     public ParkingRecord(String licensePlate, String nationality, String color,
                          String checkIn, String checkOut, String duration,
                          String status, String discount,
-                         String discountedHourlyRate, String currentCost) {
+                         String discountedHourlyRate, String currentCost,
+                         String vehicleType) {
 
         this.licensePlate = licensePlate;
         this.nationality = nationality;
@@ -28,8 +31,19 @@ public class ParkingRecord {
         this.discount = discount;
         this.discountedHourlyRate = discountedHourlyRate;
         this.currentCost = currentCost;
+        this.vehicleType = vehicleType;
     }
 
+    // RÉGI konstruktor: változatlan, alapértelmezett típussal
+    public ParkingRecord(String licensePlate, String nationality, String color,
+                         String checkIn, String checkOut, String duration,
+                         String status, String discount,
+                         String discountedHourlyRate, String currentCost) {
+
+        this(licensePlate, nationality, color, checkIn, checkOut, duration,
+                status, discount, discountedHourlyRate, currentCost,
+                VehicleType.CAR.getLabel());
+    }
     public String getLicensePlate() {
         return licensePlate;
     }
