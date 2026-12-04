@@ -55,7 +55,7 @@ public class DashboardController {
         controller.setCompany(company);
 
         Stage stage = new Stage();
-        stage.setTitle("Autó behajtása");
+        stage.setTitle("Jármű behajtása");
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.initOwner(companyNameLabel.getScene().getWindow());
         stage.setScene(scene);
