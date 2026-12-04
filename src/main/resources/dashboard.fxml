@@ -12,7 +12,7 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.DashboardController"
       spacing="30"
-      prefWidth="800"
+      prefWidth="900"
       prefHeight="600"
       style="-fx-background-color: #172438;">
 
@@ -105,7 +105,6 @@
                    style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
         </VBox>
 
-
     </GridPane>
 
     <HBox spacing="12" alignment="CENTER_LEFT">
@@ -113,26 +112,32 @@
         <Button text="Jármű behajtása"
                 onAction="#openEntry"
                 prefHeight="45"
-                prefWidth="160"
-                style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                prefWidth="145"
+                style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
         <Button text="Rendszám kereső"
                 onAction="#openSearch"
                 prefHeight="45"
-                prefWidth="160"
-                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                prefWidth="145"
+                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
         <Button text="Beállítások"
                 onAction="#openSettings"
                 prefHeight="45"
-                prefWidth="160"
-                style="-fx-background-color: #64748B; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                prefWidth="130"
+                style="-fx-background-color: #64748B; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
         <Button text="Kedvezmények"
                 onAction="#openDiscounts"
                 prefHeight="45"
-                prefWidth="160"
-                style="-fx-background-color: #8B5CF6; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                prefWidth="130"
+                style="-fx-background-color: #8B5CF6; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+        <Button text="Kedvezményezett lista"
+                onAction="#openBeneficiaries"
+                prefHeight="45"
+                prefWidth="190"
+                style="-fx-background-color: #0D9488; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
     </HBox>
 
