@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -25,10 +26,28 @@
     <Label text="Behajtott járművek keresése"
            style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
 
-    <TextField fx:id="searchField"
-               promptText="Keresés rendszám, nemzetiség vagy járműtípus alapján..."
-               prefHeight="40"
-               style="-fx-font-size: 14px; -fx-background-radius: 8;"/>
+    <!-- Keresősáv -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+
+        <TextField fx:id="searchField"
+                   promptText="Keresés rendszám alapján..."
+                   prefHeight="40"
+                   HBox.hgrow="ALWAYS"
+                   style="-fx-font-size: 14px; -fx-background-radius: 8;"/>
+
+        <ComboBox fx:id="vehicleTypeFilter"
+                  promptText="Járműtípus"
+                  prefWidth="210"
+                  prefHeight="40"
+                  style="-fx-font-size: 14px;"/>
+
+        <Button text="Keresés"
+                onAction="#searchVehicles"
+                prefWidth="110"
+                prefHeight="40"
+                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+    </HBox>
 
     <TableView fx:id="parkingTable" VBox.vgrow="ALWAYS">
         <columns>
@@ -44,9 +63,11 @@
             <TableColumn fx:id="colorColumn"
                          text="Szín"
                          prefWidth="65"/>
+
             <TableColumn fx:id="vehicleTypeColumn"
                          text="Járműtípus"
                          prefWidth="110"/>
+
             <TableColumn fx:id="checkInColumn"
                          text="Behajtás"
                          prefWidth="135"/>
