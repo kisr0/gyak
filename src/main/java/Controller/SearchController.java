@@ -41,8 +41,10 @@ public class SearchController {
 
     @FXML
     private TableColumn<ParkingRecord, String> colorColumn;
+
     @FXML
     private TableColumn<ParkingRecord, String> vehicleTypeColumn;
+
     @FXML
     private TableColumn<ParkingRecord, String> checkInColumn;
 
@@ -84,8 +86,10 @@ public class SearchController {
 
         colorColumn.setCellValueFactory(
                 new PropertyValueFactory<>("color"));
+
         vehicleTypeColumn.setCellValueFactory(
                 new PropertyValueFactory<>("vehicleType"));
+
         checkInColumn.setCellValueFactory(
                 new PropertyValueFactory<>("checkIn"));
 
@@ -120,6 +124,7 @@ public class SearchController {
                         }
 
                         String filter = newValue.trim().toLowerCase();
+
                         return record.getLicensePlate().toLowerCase()
                                 .contains(filter)
                                 || record.getNationality().toLowerCase()
@@ -303,13 +308,12 @@ public class SearchController {
 
         String sql = """
                 SELECT
-                  SELECT
-                                    c.licenseplate,
-                                    c.nationality,
-                                    c.licenseplate_color,
-                                    c.vehicle_type,
-                                    p.check_in,
-                                    p.check_out,
+                    c.licenseplate,
+                    c.nationality,
+                    c.licenseplate_color,
+                    c.vehicle_type,
+                    p.check_in,
+                    p.check_out,
                     COALESCE(cd.discount_amount, 0) AS discount_amount
                 FROM parking p
                 JOIN cars c ON p.car_id = c.id
@@ -333,9 +337,11 @@ public class SearchController {
                     String plate = rs.getString("licenseplate");
                     String nationality = rs.getString("nationality");
                     String color = rs.getString("licenseplate_color");
+
                     String vehicleType = VehicleType.fromDb(
                             rs.getString("vehicle_type")
                     ).getLabel();
+
                     String checkInRaw = rs.getString("check_in");
                     String checkOutRaw = rs.getString("check_out");
 
