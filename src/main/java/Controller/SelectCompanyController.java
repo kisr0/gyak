@@ -261,21 +261,20 @@ public class SelectCompanyController {
                 }
 
                 // Törlési kód bekérése
-                TextInputDialog codeDialog =
-                        new TextInputDialog();
+                TextInputDialog codeDialog = new TextInputDialog();
 
                 codeDialog.setTitle("Törlési kód");
 
                 codeDialog.setHeaderText(
-                        "A végleges törléshez írd be pontosan:"
+                        "Végleges cégtörlés megerősítése"
                 );
 
                 codeDialog.setContentText(
-                        "Megerősítő szöveg:"
+                        "A törléshez írd be pontosan ezt:\n\n"
+                                + "Igen Törlés"
                 );
 
-                String enteredCode =
-                        codeDialog.showAndWait().orElse("");
+                String enteredCode = codeDialog.showAndWait().orElse("");
 
                 if (!"Igen Törlés".equals(enteredCode)) {
 
