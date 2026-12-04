@@ -41,7 +41,8 @@ public class SearchController {
 
     @FXML
     private TableColumn<ParkingRecord, String> colorColumn;
-
+    @FXML
+    private TableColumn<ParkingRecord, String> vehicleTypeColumn;
     @FXML
     private TableColumn<ParkingRecord, String> checkInColumn;
 
@@ -83,7 +84,8 @@ public class SearchController {
 
         colorColumn.setCellValueFactory(
                 new PropertyValueFactory<>("color"));
-
+        vehicleTypeColumn.setCellValueFactory(
+                new PropertyValueFactory<>("vehicleType"));
         checkInColumn.setCellValueFactory(
                 new PropertyValueFactory<>("checkIn"));
 
