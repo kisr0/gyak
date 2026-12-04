@@ -218,7 +218,7 @@ public class SearchController {
                 statement.setString(1, now.toString());
                 statement.setInt(2, company.getId());
                 statement.setString(3, selected.getLicensePlate());
-                statement.setString(4, selected.getNationality());, selected.getLicensePlate());
+                statement.setString(4, selected.getNationality());
 
                 int updated = statement.executeUpdate();
 
