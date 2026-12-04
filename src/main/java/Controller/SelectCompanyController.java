@@ -12,6 +12,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextInputDialog;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -31,6 +32,7 @@ public class SelectCompanyController {
         loadCompanies();
     }
 
+    // Lista megjelenítésének beállítása
     private void setupCompanyList() {
 
         companyList.setCellFactory(list -> new ListCell<>() {
@@ -57,6 +59,7 @@ public class SelectCompanyController {
         });
     }
 
+    // Cégek betöltése az adatbázisból
     private void loadCompanies() {
 
         String sql = """
@@ -108,7 +111,7 @@ public class SelectCompanyController {
         }
     }
 
-    // KIVÁLASZTOTT CÉG MEGNYITÁSA
+    // Kiválasztott cég megnyitása
     @FXML
     private void enterCompany() throws IOException {
 
@@ -176,23 +179,14 @@ public class SelectCompanyController {
             return;
         }
 
-        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
-
-        confirmation.setTitle("Cég törlése");
-        confirmation.setHeaderText("Biztosan törlöd ezt a céget?");
-        confirmation.setContentText(
-                "Cég neve: " + selected.getName()
-                        + "\n\nA művelet nem vonható vissza."
-        );
-
-        if (confirmation.showAndWait().orElse(ButtonType.CANCEL)
-                != ButtonType.OK) {
-            return;
-        }
-
         String checkSql = """
                 SELECT COUNT(*)
                 FROM parking
+                WHERE company_id = ?
+                """;
+
+        String deleteParkingSql = """
+                DELETE FROM parking
                 WHERE company_id = ?
                 """;
 
@@ -208,54 +202,126 @@ public class SelectCompanyController {
 
         try (Connection connection = Database.connect()) {
 
+            int parkingCount = 0;
+
+            // Parkolási előzmények ellenőrzése
+            try (PreparedStatement statement =
+                         connection.prepareStatement(checkSql)) {
+
+                statement.setInt(1, selected.getId());
+
+                try (ResultSet result = statement.executeQuery()) {
+
+                    if (result.next()) {
+                        parkingCount = result.getInt(1);
+                    }
+                }
+            }
+
+            // Első megerősítés
+            Alert confirmation =
+                    new Alert(Alert.AlertType.CONFIRMATION);
+
+            confirmation.setTitle("Cég törlése");
+            confirmation.setHeaderText(
+                    "Biztosan törlöd ezt a céget?"
+            );
+
+            confirmation.setContentText(
+                    "Cég neve: " + selected.getName()
+                            + "\nParkolási előzmények: " + parkingCount
+            );
+
+            if (confirmation.showAndWait().orElse(ButtonType.CANCEL)
+                    != ButtonType.OK) {
+                return;
+            }
+
+            // Ha van előzmény, további megerősítés szükséges
+            if (parkingCount > 0) {
+
+                Alert warning =
+                        new Alert(Alert.AlertType.WARNING);
+
+                warning.setTitle("Végleges törlés");
+
+                warning.setHeaderText(
+                        "A cég parkolási előzményei is törlődnek!"
+                );
+
+                warning.setContentText(
+                        "A művelet során az összes korábbi parkolás "
+                                + "és a kapcsolódó kedvezmény törlésre kerül.\n\n"
+                                + "Ez a művelet nem vonható vissza."
+                );
+
+                if (warning.showAndWait().orElse(ButtonType.CANCEL)
+                        != ButtonType.OK) {
+                    return;
+                }
+
+                // Törlési kód bekérése
+                TextInputDialog codeDialog =
+                        new TextInputDialog();
+
+                codeDialog.setTitle("Törlési kód");
+
+                codeDialog.setHeaderText(
+                        "A végleges törléshez írd be pontosan:"
+                );
+
+                codeDialog.setContentText(
+                        "Megerősítő szöveg:"
+                );
+
+                String enteredCode =
+                        codeDialog.showAndWait().orElse("");
+
+                if (!"Igen Törlés".equals(enteredCode)) {
+
+                    showAlert(
+                            Alert.AlertType.INFORMATION,
+                            "Törlés megszakítva",
+                            "A megadott szöveg nem megfelelő. "
+                                    + "A cég nem lett törölve."
+                    );
+
+                    return;
+                }
+            }
+
+            // Törlés tranzakcióban
             connection.setAutoCommit(false);
 
             try {
 
-                // Ellenőrizzük, hogy van-e parkolási előzmény
-                try (PreparedStatement checkStatement =
-                             connection.prepareStatement(checkSql)) {
+                // Parkolási előzmények törlése
+                try (PreparedStatement statement =
+                             connection.prepareStatement(deleteParkingSql)) {
 
-                    checkStatement.setInt(1, selected.getId());
-
-                    try (ResultSet result = checkStatement.executeQuery()) {
-
-                        if (result.next() && result.getInt(1) > 0) {
-
-                            connection.rollback();
-
-                            showAlert(
-                                    Alert.AlertType.WARNING,
-                                    "A cég nem törölhető",
-                                    "Ehhez a céghez már tartozik parkolási előzmény.\n\n"
-                                            + "A korábbi parkolások megőrzése érdekében "
-                                            + "a törlés nem engedélyezett."
-                            );
-
-                            return;
-                        }
-                    }
+                    statement.setInt(1, selected.getId());
+                    statement.executeUpdate();
                 }
 
-                // A céghez tartozó kedvezmények törlése
-                try (PreparedStatement discountStatement =
+                // Kedvezmények törlése
+                try (PreparedStatement statement =
                              connection.prepareStatement(deleteDiscountsSql)) {
 
-                    discountStatement.setInt(1, selected.getId());
-                    discountStatement.executeUpdate();
+                    statement.setInt(1, selected.getId());
+                    statement.executeUpdate();
                 }
 
                 // Cég törlése
-                try (PreparedStatement companyStatement =
+                try (PreparedStatement statement =
                              connection.prepareStatement(deleteCompanySql)) {
 
-                    companyStatement.setInt(1, selected.getId());
+                    statement.setInt(1, selected.getId());
 
-                    int deleted = companyStatement.executeUpdate();
+                    int deleted = statement.executeUpdate();
 
                     if (deleted == 0) {
                         throw new SQLException(
-                                "A cég törlése nem sikerült."
+                                "A cég nem található az adatbázisban."
                         );
                     }
                 }
@@ -293,7 +359,7 @@ public class SelectCompanyController {
         }
     }
 
-    // ABLAK BEZÁRÁSA
+    // Ablak bezárása
     @FXML
     private void cancel() {
 
@@ -303,7 +369,7 @@ public class SelectCompanyController {
         stage.close();
     }
 
-    // ÜZENETEK
+    // Üzenetek megjelenítése
     private void showAlert(
             Alert.AlertType type,
             String title,
