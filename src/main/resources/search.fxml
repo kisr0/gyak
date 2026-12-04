@@ -26,7 +26,7 @@
            style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
 
     <TextField fx:id="searchField"
-               promptText="Keresés rendszám vagy nemzetiség alapján (pl. ABC-123)..."
+               promptText="Keresés rendszám, nemzetiség vagy járműtípus alapján..."
                prefHeight="40"
                style="-fx-font-size: 14px; -fx-background-radius: 8;"/>
 
