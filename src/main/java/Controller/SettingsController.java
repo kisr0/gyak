@@ -258,7 +258,7 @@ public class SettingsController {
 
                             if (parkingSpaces < occupied) {
                                 showAlert("Hiba",
-                                        "Az összes parkolóhely száma nem lehet kevesebb, mint az aktuálisan parkoló autók száma!");
+                                        "Az összes parkolóhely száma nem lehet kevesebb, mint az aktuálisan parkoló járművek száma!");
                                 return;
                             }
                         }

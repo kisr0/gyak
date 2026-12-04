@@ -16,7 +16,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-
+import Model.VehicleType;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -41,6 +41,9 @@ public class SearchController {
 
     @FXML
     private TableColumn<ParkingRecord, String> colorColumn;
+
+    @FXML
+    private TableColumn<ParkingRecord, String> vehicleTypeColumn;
 
     @FXML
     private TableColumn<ParkingRecord, String> checkInColumn;
@@ -84,6 +87,9 @@ public class SearchController {
         colorColumn.setCellValueFactory(
                 new PropertyValueFactory<>("color"));
 
+        vehicleTypeColumn.setCellValueFactory(
+                new PropertyValueFactory<>("vehicleType"));
+
         checkInColumn.setCellValueFactory(
                 new PropertyValueFactory<>("checkIn"));
 
@@ -122,6 +128,8 @@ public class SearchController {
                         return record.getLicensePlate().toLowerCase()
                                 .contains(filter)
                                 || record.getNationality().toLowerCase()
+                                .contains(filter)
+                                || record.getVehicleType().toLowerCase()
                                 .contains(filter);
                     });
                 });
@@ -198,10 +206,9 @@ public class SearchController {
                     WHERE company_id = ?
                     AND check_out IS NULL
                     AND car_id = (
-                        SELECT id FROM cars
-                        WHERE licenseplate = ?
-                        LIMIT 1
-                    )
+                      SELECT id FROM cars
+                     WHERE licenseplate = ?
+                     AND nationality = ?
                     """;
 
             try (Connection connection = Database.connect();
@@ -211,6 +218,7 @@ public class SearchController {
                 statement.setString(1, now.toString());
                 statement.setInt(2, company.getId());
                 statement.setString(3, selected.getLicensePlate());
+                statement.setString(4, selected.getNationality());
 
                 int updated = statement.executeUpdate();
 
@@ -303,6 +311,7 @@ public class SearchController {
                     c.licenseplate,
                     c.nationality,
                     c.licenseplate_color,
+                    c.vehicle_type,
                     p.check_in,
                     p.check_out,
                     COALESCE(cd.discount_amount, 0) AS discount_amount
@@ -328,6 +337,10 @@ public class SearchController {
                     String plate = rs.getString("licenseplate");
                     String nationality = rs.getString("nationality");
                     String color = rs.getString("licenseplate_color");
+
+                    String vehicleType = VehicleType.fromDb(
+                            rs.getString("vehicle_type")
+                    ).getLabel();
 
                     String checkInRaw = rs.getString("check_in");
                     String checkOutRaw = rs.getString("check_out");
@@ -411,7 +424,8 @@ public class SearchController {
                             status,
                             discountText,
                             hourlyRateText,
-                            costText
+                            costText,
+                            vehicleType
                     ));
                 }
             }

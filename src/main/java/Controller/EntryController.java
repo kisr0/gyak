@@ -1,9 +1,11 @@
 package Controller;
 
 import Model.Company;
+import Model.VehicleType;
 import database.Database;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.TextField;
@@ -35,10 +37,18 @@ public class EntryController {
     @FXML
     private ToggleGroup colorGroup;
 
+    // ÚJ
+    @FXML
+    private ComboBox<VehicleType> vehicleTypeBox;
+
     private Company company;
 
     @FXML
     public void initialize() {
+
+        // ÚJ: jármű típus legördülő feltöltése
+        vehicleTypeBox.getItems().setAll(VehicleType.values());
+        vehicleTypeBox.setValue(VehicleType.CAR);
 
         // Alapértelmezett szín
         whiteRadio.setSelected(true);
@@ -99,6 +109,14 @@ public class EntryController {
 
         String color = selectedColor.getText();
 
+        // ÚJ: jármű típus beolvasása
+        VehicleType vehicleType = vehicleTypeBox.getValue();
+
+        if (vehicleType == null) {
+            showAlert("Hiányzó adat", "Válaszd ki a jármű típusát!");
+            return;
+        }
+
         String checkSql = """
                 SELECT COUNT(*)
                 FROM parking
@@ -129,11 +147,13 @@ public class EntryController {
                     }
                 }
 
+                // ÚJ: vehicle_type is bekerül a mentésbe
                 String insertCarSql = """
                         INSERT INTO cars
-                        (licenseplate, nationality, licenseplate_color)
-                        VALUES (?, ?, ?)
-                        ON CONFLICT(licenseplate, nationality) DO NOTHING
+                        (licenseplate, nationality, licenseplate_color, vehicle_type)
+                        VALUES (?, ?, ?, ?)
+                        ON CONFLICT(licenseplate, nationality)
+                        DO UPDATE SET vehicle_type = excluded.vehicle_type
                         """;
 
                 try (PreparedStatement statement =
@@ -142,6 +162,7 @@ public class EntryController {
                     statement.setString(1, licensePlate);
                     statement.setString(2, nationality);
                     statement.setString(3, color);
+                    statement.setString(4, vehicleType.name());
                     statement.executeUpdate();
                 }
 
@@ -162,7 +183,7 @@ public class EntryController {
                     try (ResultSet result = statement.executeQuery()) {
 
                         if (!result.next()) {
-                            throw new SQLException("Az autó nem található!");
+                            throw new SQLException("A jármű nem található!");
                         }
 
                         carId = result.getInt("id");
@@ -185,7 +206,7 @@ public class EntryController {
                         if (result.getInt(1) > 0) {
                             connection.rollback();
                             showAlert("Figyelem",
-                                    "Ez az autó már aktívan parkol!");
+                                    "Ez a jármű már aktívan parkol!");
                             return;
                         }
                     }
@@ -210,7 +231,7 @@ public class EntryController {
                 connection.commit();
 
                 showAlert("Sikeres behajtás",
-                        "Az autó sikeresen rögzítve lett!");
+                        "A jármű sikeresen rögzítve lett!");
 
                 closeWindow();
 

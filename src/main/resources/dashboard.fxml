@@ -70,7 +70,7 @@
               spacing="12"
               style="-fx-background-color: #263A54; -fx-background-radius: 12; -fx-padding: 25;">
 
-            <Label text="Aktívan parkoló autók"
+            <Label text="Aktívan parkoló járművek"
                    style="-fx-text-fill: #AABBD0;"/>
 
             <Label fx:id="occupiedSpacesLabel"
@@ -109,7 +109,7 @@
 
     <HBox spacing="12" alignment="CENTER_LEFT">
 
-        <Button text="Autó behajtása"
+        <Button text="Jármű behajtása"
                 onAction="#openEntry"
                 prefHeight="45"
                 prefWidth="160"
