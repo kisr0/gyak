@@ -109,6 +109,14 @@ public class EntryController {
 
         String color = selectedColor.getText();
 
+        // ÚJ: jármű típus beolvasása
+        VehicleType vehicleType = vehicleTypeBox.getValue();
+
+        if (vehicleType == null) {
+            showAlert("Hiányzó adat", "Válaszd ki a jármű típusát!");
+            return;
+        }
+
         String checkSql = """
                 SELECT COUNT(*)
                 FROM parking
@@ -139,11 +147,13 @@ public class EntryController {
                     }
                 }
 
+                // ÚJ: vehicle_type is bekerül a mentésbe
                 String insertCarSql = """
                         INSERT INTO cars
-                        (licenseplate, nationality, licenseplate_color)
-                        VALUES (?, ?, ?)
-                        ON CONFLICT(licenseplate, nationality) DO NOTHING
+                        (licenseplate, nationality, licenseplate_color, vehicle_type)
+                        VALUES (?, ?, ?, ?)
+                        ON CONFLICT(licenseplate, nationality)
+                        DO UPDATE SET vehicle_type = excluded.vehicle_type
                         """;
 
                 try (PreparedStatement statement =
@@ -152,6 +162,7 @@ public class EntryController {
                     statement.setString(1, licensePlate);
                     statement.setString(2, nationality);
                     statement.setString(3, color);
+                    statement.setString(4, vehicleType.name());
                     statement.executeUpdate();
                 }
 
