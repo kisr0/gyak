@@ -2,6 +2,7 @@ package Controller;
 
 import database.Database;
 import Model.Company;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -128,6 +129,27 @@ public class DashboardController {
         stage.initOwner(companyNameLabel.getScene().getWindow());
         stage.setScene(scene);
         stage.setResizable(false);
+        stage.showAndWait();
+    }
+
+    // KEDVEZMÉNYEZETT LISTA
+    @FXML
+    private void openBeneficiaries() throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/beneficiaries.fxml")
+        );
+
+        Scene scene = new Scene(loader.load());
+
+        BeneficiaryListController controller = loader.getController();
+        controller.setCompany(company);
+
+        Stage stage = new Stage();
+        stage.setTitle("Kedvezményezett lista");
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.initOwner(companyNameLabel.getScene().getWindow());
+        stage.setScene(scene);
         stage.showAndWait();
     }
 
