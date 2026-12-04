@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -15,6 +16,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.NumberFormat;
+import java.text.DecimalFormat;
+import java.util.Locale;
 
 public class DashboardController {
 
@@ -35,6 +39,18 @@ public class DashboardController {
 
     @FXML
     private Label priceLabel;
+
+    @FXML
+    private Label dailyRevenueLabel;
+
+    @FXML
+    private Label dailyCheckoutLabel;
+
+    @FXML
+    private Label occupancyPercentLabel;
+
+    @FXML
+    private ProgressBar occupancyProgressBar;
 
     private Company company;
 
@@ -130,9 +146,10 @@ public class DashboardController {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.showAndWait();
+
+        loadDashboard();
     }
 
-    // KEDVEZMÉNYEZETT LISTA
     @FXML
     private void openBeneficiaries() throws IOException {
 
@@ -151,6 +168,8 @@ public class DashboardController {
         stage.initOwner(companyNameLabel.getScene().getWindow());
         stage.setScene(scene);
         stage.showAndWait();
+
+        loadDashboard();
     }
 
     private void loadDashboard() {
@@ -174,10 +193,25 @@ public class DashboardController {
         );
 
         String sql = """
-                SELECT COUNT(*)
+                SELECT
+                    COUNT(CASE WHEN check_out IS NULL THEN 1 END) AS occupied,
+                    COALESCE(SUM(
+                        CASE
+                            WHEN check_out IS NOT NULL
+                            AND date(check_out) = date('now', 'localtime')
+                            THEN COALESCE(paymant, 0)
+                            ELSE 0
+                        END
+                    ), 0) AS daily_revenue,
+                    COUNT(
+                        CASE
+                            WHEN check_out IS NOT NULL
+                            AND date(check_out) = date('now', 'localtime')
+                            THEN 1
+                        END
+                    ) AS daily_checkouts
                 FROM parking
                 WHERE company_id = ?
-                AND check_out IS NULL
                 """;
 
         try (Connection connection = Database.connect();
@@ -190,8 +224,12 @@ public class DashboardController {
 
                 if (result.next()) {
 
-                    int occupied = result.getInt(1);
-                    int free = company.getParkingspaceNum() - occupied;
+                    int occupied = result.getInt("occupied");
+                    int total = company.getParkingspaceNum();
+                    int free = Math.max(0, total - occupied);
+
+                    double revenue = result.getDouble("daily_revenue");
+                    int checkouts = result.getInt("daily_checkouts");
 
                     occupiedSpacesLabel.setText(
                             String.valueOf(occupied)
@@ -199,6 +237,33 @@ public class DashboardController {
 
                     freeSpacesLabel.setText(
                             String.valueOf(free)
+                    );
+
+                    NumberFormat moneyFormat =
+                            NumberFormat.getIntegerInstance(
+                                    new Locale("hu", "HU")
+                            );
+
+                    dailyRevenueLabel.setText(
+                            moneyFormat.format(revenue) + " Ft"
+                    );
+
+                    dailyCheckoutLabel.setText(
+                            String.valueOf(checkouts) + " db"
+                    );
+
+                    double occupancy = total > 0
+                            ? (double) occupied / total
+                            : 0;
+
+                    occupancyProgressBar.setProgress(
+                            Math.min(1.0, occupancy)
+                    );
+
+                    occupancyPercentLabel.setText(
+                            new DecimalFormat("0.0").format(
+                                    occupancy * 100
+                            ) + "%"
                     );
                 }
             }
@@ -209,6 +274,10 @@ public class DashboardController {
 
             occupiedSpacesLabel.setText("Hiba");
             freeSpacesLabel.setText("Hiba");
+            dailyRevenueLabel.setText("Hiba");
+            dailyCheckoutLabel.setText("Hiba");
+            occupancyPercentLabel.setText("Hiba");
+            occupancyProgressBar.setProgress(0);
         }
     }
 }
