@@ -120,10 +120,11 @@ public class SearchController {
                         }
 
                         String filter = newValue.trim().toLowerCase();
-
                         return record.getLicensePlate().toLowerCase()
                                 .contains(filter)
                                 || record.getNationality().toLowerCase()
+                                .contains(filter)
+                                || record.getVehicleType().toLowerCase()
                                 .contains(filter);
                     });
                 });
