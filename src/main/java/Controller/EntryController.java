@@ -1,9 +1,11 @@
 package Controller;
 
 import Model.Company;
+import Model.VehicleType;
 import database.Database;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.TextField;
@@ -35,10 +37,18 @@ public class EntryController {
     @FXML
     private ToggleGroup colorGroup;
 
+    // ÚJ
+    @FXML
+    private ComboBox<VehicleType> vehicleTypeBox;
+
     private Company company;
 
     @FXML
     public void initialize() {
+
+        // ÚJ: jármű típus legördülő feltöltése
+        vehicleTypeBox.getItems().setAll(VehicleType.values());
+        vehicleTypeBox.setValue(VehicleType.CAR);
 
         // Alapértelmezett szín
         whiteRadio.setSelected(true);
