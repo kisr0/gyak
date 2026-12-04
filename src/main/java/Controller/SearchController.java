@@ -206,10 +206,9 @@ public class SearchController {
                     WHERE company_id = ?
                     AND check_out IS NULL
                     AND car_id = (
-                        SELECT id FROM cars
-                        WHERE licenseplate = ?
-                        LIMIT 1
-                    )
+                      SELECT id FROM cars
+                     WHERE licenseplate = ?
+                     AND nationality = ?
                     """;
 
             try (Connection connection = Database.connect();
@@ -219,6 +218,7 @@ public class SearchController {
                 statement.setString(1, now.toString());
                 statement.setInt(2, company.getId());
                 statement.setString(3, selected.getLicensePlate());
+                statement.setString(4, selected.getNationality());, selected.getLicensePlate());
 
                 int updated = statement.executeUpdate();
 
