@@ -13,6 +13,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -32,6 +33,9 @@ public class SearchController {
 
     @FXML
     private TextField searchField;
+
+    @FXML
+    private ComboBox<String> vehicleTypeFilter;
 
     @FXML
     private TableView<ParkingRecord> parkingTable;
@@ -75,6 +79,10 @@ public class SearchController {
     private final ObservableList<ParkingRecord> masterData =
             FXCollections.observableArrayList();
 
+    private FilteredList<ParkingRecord> filteredData;
+
+    private static final String ALL_TYPES = "Minden típus";
+
     private static final DateTimeFormatter DISPLAY_FORMAT =
             DateTimeFormatter.ofPattern("yyyy.MM.dd HH:mm");
 
@@ -114,31 +122,28 @@ public class SearchController {
         currentCostColumn.setCellValueFactory(
                 new PropertyValueFactory<>("currentCost"));
 
-        FilteredList<ParkingRecord> filteredData =
-                new FilteredList<>(masterData, p -> true);
+        // Járműtípusok feltöltése az enum alapján.
+        ObservableList<String> vehicleTypes =
+                FXCollections.observableArrayList();
 
-        searchField.textProperty().addListener(
-                (observable, oldValue, newValue) -> {
+        vehicleTypes.add(ALL_TYPES);
 
-                    filteredData.setPredicate(record -> {
+        for (VehicleType type : VehicleType.values()) {
+            vehicleTypes.add(type.getLabel());
+        }
 
-                        if (newValue == null || newValue.isBlank()) {
-                            return true;
-                        }
+        vehicleTypeFilter.setItems(vehicleTypes);
+        vehicleTypeFilter.setValue(ALL_TYPES);
 
-                        String filter = newValue.trim().toLowerCase();
-
-                        return record.getLicensePlate().toLowerCase()
-                                .contains(filter)
-                                || record.getNationality().toLowerCase()
-                                .contains(filter)
-                                || record.getVehicleType().toLowerCase()
-                                .contains(filter);
-                    });
-                });
+        // Szűrhető lista létrehozása.
+        filteredData = new FilteredList<>(masterData, p -> true);
 
         parkingTable.setItems(filteredData);
 
+        // Enter megnyomásával is lehessen keresni.
+        searchField.setOnAction(event -> searchVehicles());
+
+        // Automatikus frissítés 30 másodpercenként.
         autoRefresh = new Timeline(
                 new KeyFrame(
                         javafx.util.Duration.seconds(30),
@@ -153,6 +158,34 @@ public class SearchController {
     public void setCompany(Company company) {
         this.company = company;
         loadParkingData();
+    }
+
+    // KERESÉS ÉS SZŰRÉS
+    @FXML
+    private void searchVehicles() {
+
+        String plateFilter = searchField.getText() == null
+                ? ""
+                : searchField.getText().trim().toLowerCase();
+
+        String selectedType = vehicleTypeFilter.getValue();
+
+        filteredData.setPredicate(record -> {
+
+            boolean matchesPlate =
+                    plateFilter.isEmpty()
+                            || record.getLicensePlate()
+                            .toLowerCase()
+                            .contains(plateFilter);
+
+            boolean matchesType =
+                    selectedType == null
+                            || ALL_TYPES.equals(selectedType)
+                            || record.getVehicleType()
+                            .equalsIgnoreCase(selectedType);
+
+            return matchesPlate && matchesType;
+        });
     }
 
     // KIHajtás kezelése
