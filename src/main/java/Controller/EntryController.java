@@ -183,7 +183,7 @@ public class EntryController {
                     try (ResultSet result = statement.executeQuery()) {
 
                         if (!result.next()) {
-                            throw new SQLException("Az autó nem található!");
+                            throw new SQLException("A jármű nem található!");
                         }
 
                         carId = result.getInt("id");
@@ -206,7 +206,7 @@ public class EntryController {
                         if (result.getInt(1) > 0) {
                             connection.rollback();
                             showAlert("Figyelem",
-                                    "Ez az autó már aktívan parkol!");
+                                    "Ez a jármű már aktívan parkol!");
                             return;
                         }
                     }
@@ -231,7 +231,7 @@ public class EntryController {
                 connection.commit();
 
                 showAlert("Sikeres behajtás",
-                        "Az autó sikeresen rögzítve lett!");
+                        "A jármű sikeresen rögzítve lett!");
 
                 closeWindow();
 
