@@ -300,11 +300,13 @@ public class SearchController {
 
         String sql = """
                 SELECT
-                    c.licenseplate,
-                    c.nationality,
-                    c.licenseplate_color,
-                    p.check_in,
-                    p.check_out,
+                  SELECT
+                                    c.licenseplate,
+                                    c.nationality,
+                                    c.licenseplate_color,
+                                    c.vehicle_type,
+                                    p.check_in,
+                                    p.check_out,
                     COALESCE(cd.discount_amount, 0) AS discount_amount
                 FROM parking p
                 JOIN cars c ON p.car_id = c.id
@@ -328,7 +330,9 @@ public class SearchController {
                     String plate = rs.getString("licenseplate");
                     String nationality = rs.getString("nationality");
                     String color = rs.getString("licenseplate_color");
-
+                    String vehicleType = VehicleType.fromDb(
+                            rs.getString("vehicle_type")
+                    ).getLabel();
                     String checkInRaw = rs.getString("check_in");
                     String checkOutRaw = rs.getString("check_out");
 
@@ -411,7 +415,8 @@ public class SearchController {
                             status,
                             discountText,
                             hourlyRateText,
-                            costText
+                            costText,
+                            vehicleType
                     ));
                 }
             }
