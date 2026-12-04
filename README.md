@@ -18,6 +18,11 @@ A program célja, hogy egyszerűen kezelhető felületen tegye lehetővé a park
 - Felségjelzés tárolása.
 - Rendszámtábla színének nyilvántartása.
 - Bérletes járművek kezelése.
+- Személyautók, motorkerékpárok és teherautók kezelése.
+- Járműtípus kiválasztása behajtáskor.
+- Járműtípus tárolása az adatbázisban.
+- Járműtípus megjelenítése a parkolási nyilvántartásban.
+- Járműtípus szerinti keresés.
 
 ### Parkolási folyamatok
 - Érkezés rögzítése.
