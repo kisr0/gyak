@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controller.BeneficiaryListController"
+      spacing="20"
+      prefWidth="1050"
+      prefHeight="580"
+      style="-fx-background-color: #172438;">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="Kedvezményezettek"
+           style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+
+        <TextField fx:id="searchField"
+                   promptText="Keresés név alapján..."
+                   prefHeight="40"
+                   HBox.hgrow="ALWAYS"
+                   style="-fx-font-size: 14px; -fx-background-radius: 8;"/>
+
+        <ComboBox fx:id="eligibilityFilter"
+                  promptText="Jogosultság"
+                  prefWidth="220"
+                  prefHeight="40"
+                  style="-fx-font-size: 14px;"/>
+
+        <Button text="Keresés"
+                onAction="#searchBeneficiaries"
+                prefWidth="110"
+                prefHeight="40"
+                style="-fx-background-color: #0D9488; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+    </HBox>
+
+    <TableView fx:id="beneficiaryTable" VBox.vgrow="ALWAYS">
+        <columns>
+
+            <TableColumn fx:id="nameColumn"
+                         text="Név"
+                         prefWidth="190"/>
+
+            <TableColumn fx:id="plateColumn"
+                         text="Rendszám"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="discountedRateColumn"
+                         text="Kedvezményes óradíj"
+                         prefWidth="190"/>
+
+            <TableColumn fx:id="currentCostColumn"
+                         text="Fizetendő összeg"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="eligibilityColumn"
+                         text="Jogosultság"
+                         prefWidth="260"/>
+
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Bezárás"
+                onAction="#closeWindow"
+                prefWidth="120"
+                prefHeight="38"
+                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>
