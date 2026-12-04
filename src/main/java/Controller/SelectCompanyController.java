@@ -1,17 +1,18 @@
 package Controller;
 
 import Model.Company;
+import database.Database;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
-
-import database.Database;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -30,7 +31,6 @@ public class SelectCompanyController {
         loadCompanies();
     }
 
-    // Lista megjelenítésének beállítása
     private void setupCompanyList() {
 
         companyList.setCellFactory(list -> new ListCell<>() {
@@ -57,7 +57,6 @@ public class SelectCompanyController {
         });
     }
 
-    // Cégek betöltése az adatbázisból
     private void loadCompanies() {
 
         String sql = """
@@ -109,7 +108,7 @@ public class SelectCompanyController {
         }
     }
 
-    // Kiválasztott cég megnyitása
+    // KIVÁLASZTOTT CÉG MEGNYITÁSA
     @FXML
     private void enterCompany() throws IOException {
 
@@ -144,9 +143,8 @@ public class SelectCompanyController {
 
         Scene scene = new Scene(loader.load());
 
-       DashboardController controller = loader.getController();
-
-       controller.setCompany(selected);
+        DashboardController controller = loader.getController();
+        controller.setCompany(selected);
 
         Stage stage =
                 (Stage) companyList.getScene().getWindow();
@@ -160,7 +158,142 @@ public class SelectCompanyController {
         stage.show();
     }
 
-    // Ablak bezárása
+    // CÉG TÖRLÉSE
+    @FXML
+    private void deleteCompany() {
+
+        Company selected =
+                companyList.getSelectionModel().getSelectedItem();
+
+        if (selected == null) {
+
+            showAlert(
+                    Alert.AlertType.WARNING,
+                    "Figyelem",
+                    "Először válaszd ki a törölni kívánt céget!"
+            );
+
+            return;
+        }
+
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirmation.setTitle("Cég törlése");
+        confirmation.setHeaderText("Biztosan törlöd ezt a céget?");
+        confirmation.setContentText(
+                "Cég neve: " + selected.getName()
+                        + "\n\nA művelet nem vonható vissza."
+        );
+
+        if (confirmation.showAndWait().orElse(ButtonType.CANCEL)
+                != ButtonType.OK) {
+            return;
+        }
+
+        String checkSql = """
+                SELECT COUNT(*)
+                FROM parking
+                WHERE company_id = ?
+                """;
+
+        String deleteDiscountsSql = """
+                DELETE FROM car_discounts
+                WHERE company_id = ?
+                """;
+
+        String deleteCompanySql = """
+                DELETE FROM Companies
+                WHERE id = ?
+                """;
+
+        try (Connection connection = Database.connect()) {
+
+            connection.setAutoCommit(false);
+
+            try {
+
+                // Ellenőrizzük, hogy van-e parkolási előzmény
+                try (PreparedStatement checkStatement =
+                             connection.prepareStatement(checkSql)) {
+
+                    checkStatement.setInt(1, selected.getId());
+
+                    try (ResultSet result = checkStatement.executeQuery()) {
+
+                        if (result.next() && result.getInt(1) > 0) {
+
+                            connection.rollback();
+
+                            showAlert(
+                                    Alert.AlertType.WARNING,
+                                    "A cég nem törölhető",
+                                    "Ehhez a céghez már tartozik parkolási előzmény.\n\n"
+                                            + "A korábbi parkolások megőrzése érdekében "
+                                            + "a törlés nem engedélyezett."
+                            );
+
+                            return;
+                        }
+                    }
+                }
+
+                // A céghez tartozó kedvezmények törlése
+                try (PreparedStatement discountStatement =
+                             connection.prepareStatement(deleteDiscountsSql)) {
+
+                    discountStatement.setInt(1, selected.getId());
+                    discountStatement.executeUpdate();
+                }
+
+                // Cég törlése
+                try (PreparedStatement companyStatement =
+                             connection.prepareStatement(deleteCompanySql)) {
+
+                    companyStatement.setInt(1, selected.getId());
+
+                    int deleted = companyStatement.executeUpdate();
+
+                    if (deleted == 0) {
+                        throw new SQLException(
+                                "A cég törlése nem sikerült."
+                        );
+                    }
+                }
+
+                connection.commit();
+
+                showAlert(
+                        Alert.AlertType.INFORMATION,
+                        "Sikeres törlés",
+                        "A(z) " + selected.getName()
+                                + " cég sikeresen törölve lett."
+                );
+
+                loadCompanies();
+
+            } catch (SQLException e) {
+
+                connection.rollback();
+                throw e;
+
+            } finally {
+
+                connection.setAutoCommit(true);
+            }
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+
+            showAlert(
+                    Alert.AlertType.ERROR,
+                    "Törlési hiba",
+                    "Nem sikerült törölni a céget!\n" + e.getMessage()
+            );
+        }
+    }
+
+    // ABLAK BEZÁRÁSA
     @FXML
     private void cancel() {
 
@@ -170,7 +303,7 @@ public class SelectCompanyController {
         stage.close();
     }
 
-    // Üzenetek megjelenítése
+    // ÜZENETEK
     private void showAlert(
             Alert.AlertType type,
             String title,
