@@ -83,4 +83,8 @@ public class ParkingRecord {
     public String getCurrentCost() {
         return currentCost;
     }
+
+    public String getVehicleType() {
+        return vehicleType;
+    }
 }
