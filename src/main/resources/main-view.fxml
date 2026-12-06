@@ -3,107 +3,136 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/21"
+<HBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.MainController"
-      alignment="CENTER"
-      spacing="25"
-      prefWidth="10000"
-      prefHeight="10000"
-      style="-fx-background-color: #172438;">
+      prefWidth="1000"
+      prefHeight="620"
+      style="-fx-background-color: #FFFFFF; -fx-font-family: 'Segoe UI';">
 
-    <padding>
-        <Insets top="40" right="60" bottom="40" left="60"/>
-    </padding>
+    <VBox prefWidth="370" minWidth="340" maxWidth="400"
+          style="-fx-background-color: #09090B;">
+        <padding>
+            <Insets top="44" right="40" bottom="36" left="40"/>
+        </padding>
 
-    <!-- Fejléc -->
-    <VBox alignment="CENTER" spacing="10">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <StackPane prefWidth="36" prefHeight="36"
+                       style="-fx-background-color: #FFFFFF; -fx-background-radius: 6;">
+                <Label text="P"
+                       style="-fx-text-fill: #09090B; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            </StackPane>
+            <VBox spacing="1">
+                <Label text="PARKOLÓMANAGER"
+                       style="-fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                <Label text="DESKTOP TERMINAL"
+                       style="-fx-text-fill: #71717A; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
 
-        <Label text="🚗 PARKOLÓMANAGER"
-               style="-fx-font-size: 32px;
-                      -fx-font-weight: bold;
-                      -fx-text-fill: white;"/>
+        <Region prefHeight="56"/>
 
-        <Label text="Parkolókezelő rendszer"
-               style="-fx-font-size: 16px;
-                      -fx-text-fill: #AABBD0;"/>
+        <VBox spacing="14">
+            <Label text="Parkolók&#10;központi kezelése."
+                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 28px; -fx-font-weight: bold; -fx-line-spacing: 2;"/>
+            <Label text="Valós idejű foglaltságkövetés, rendszám alapú ki- és behajtás, valamint automatikus díjszámítás egyetlen felületen."
+                   wrapText="true"
+                   textAlignment="JUSTIFY"
+                   style="-fx-text-fill: #A1A1AA; -fx-font-size: 13px; -fx-line-spacing: 3;"/>
+        </VBox>
 
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <VBox spacing="12"
+              style="-fx-border-color: #27272A transparent transparent transparent; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="20" right="0" bottom="0" left="0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Adatbázis"
+                       style="-fx-text-fill: #71717A; -fx-font-size: 12px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="SQLite 3"
+                       style="-fx-text-fill: #E4E4E7; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
     </VBox>
 
-    <Region VBox.vgrow="ALWAYS"/>
+    <VBox HBox.hgrow="ALWAYS" alignment="CENTER"
+          style="-fx-background-color: #F8F8F9;">
+        <padding>
+            <Insets top="48" right="56" bottom="40" left="56"/>
+        </padding>
 
-    <!-- Új cég regisztrálása -->
-    <VBox alignment="CENTER"
-          spacing="18"
-          maxWidth="550"
-          style="-fx-background-color: #263A54;
-                 -fx-background-radius: 15;
-                 -fx-padding: 30;">
+        <VBox maxWidth="520" spacing="24" VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
+            <VBox spacing="6">
+                <Label text="MUNKAMENET INDÍTÁSA"
+                       style="-fx-text-fill: #71717A; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <Label text="Válassz műveletet"
+                       style="-fx-text-fill: #09090B; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+                <Label text="Folytasd a munkát egy meglévő parkolóban, vagy vegyél fel új céget a rendszerbe."
+                       wrapText="true"
+                       style="-fx-text-fill: #52525B; -fx-font-size: 13px;"/>
+            </VBox>
 
-        <Label text="Új cég regisztrálása"
-               style="-fx-font-size: 23px;
-                      -fx-font-weight: bold;
-                      -fx-text-fill: white;"/>
+            <VBox spacing="16">
+                <HBox alignment="CENTER_LEFT" spacing="20"
+                      style="-fx-background-color: #FFFFFF; -fx-border-color: #18181B; -fx-border-width: 1.5; -fx-background-radius: 10; -fx-border-radius: 10;">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="01 / MEGLÉVŐ PARKOLÓ"
+                               style="-fx-text-fill: #71717A; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <Label text="Belépés regisztrált cégbe"
+                               style="-fx-text-fill: #09090B; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label text="Irányítópult, szabad helyek kezelése, behajtások és forgalmi napló megnyitása."
+                               wrapText="true"
+                               style="-fx-text-fill: #52525B; -fx-font-size: 12px;"/>
+                    </VBox>
+                    <Button text="Kiválasztás →"
+                            onAction="#openSelectCompany"
+                            minWidth="135"
+                            prefHeight="40"
+                            style="-fx-background-color: #09090B; -fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                </HBox>
 
-        <Label text="Hozz létre egy új céget és állítsd be a parkolási adatait."
-               wrapText="true"
-               style="-fx-font-size: 14px;
-                      -fx-text-fill: #C6D3E2;"/>
+                <HBox alignment="CENTER_LEFT" spacing="20"
+                      style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
+                    <padding>
+                        <Insets top="24" right="24" bottom="24" left="24"/>
+                    </padding>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="02 / ÚJ KONFIGURÁCIÓ"
+                               style="-fx-text-fill: #71717A; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <Label text="Új cég regisztrálása"
+                               style="-fx-text-fill: #09090B; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label text="Új parkoló felvétele a kapacitás, mozgáskorlátozott helyek és óradíj megadásával."
+                               wrapText="true"
+                               style="-fx-text-fill: #52525B; -fx-font-size: 12px;"/>
+                    </VBox>
+                    <Button text="Létrehozás"
+                            onAction="#openAddCompany"
+                            minWidth="135"
+                            prefHeight="40"
+                            style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </VBox>
 
-        <Button text="ÚJ CÉG HOZZÁADÁSA"
-                onAction="#openAddCompany"
-                prefWidth="250"
-                prefHeight="45"
-                style="-fx-background-color: #3478D4;
-                       -fx-text-fill: white;
-                       -fx-font-size: 14px;
-                       -fx-font-weight: bold;
-                       -fx-background-radius: 8;
-                       -fx-cursor: hand;"/>
-
+        <HBox maxWidth="520" alignment="CENTER_LEFT">
+            <Label text="parkM v1.0"
+                   style="-fx-text-fill: #A1A1AA; -fx-font-size: 11px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Minden adat helyben tárolva"
+                   style="-fx-text-fill: #A1A1AA; -fx-font-size: 11px;"/>
+        </HBox>
     </VBox>
 
-    <!-- Meglévő cég -->
-    <VBox alignment="CENTER"
-          spacing="18"
-          maxWidth="550"
-          style="-fx-background-color: #263A54;
-                 -fx-background-radius: 15;
-                 -fx-padding: 30;">
-
-        <Label text="Belépés meglévő cégbe"
-               style="-fx-font-size: 23px;
-                      -fx-font-weight: bold;
-                      -fx-text-fill: white;"/>
-
-        <Label text="Válassz egy már regisztrált céget a parkoló kezeléséhez."
-               wrapText="true"
-               style="-fx-font-size: 14px;
-                      -fx-text-fill: #C6D3E2;"/>
-
-
-        <Button text="CÉG KIVÁLASZTÁSA"
-                onAction="#openSelectCompany"
-                prefWidth="250"
-                prefHeight="45"
-                style="-fx-background-color: #168568;
-               -fx-text-fill: white;
-               -fx-font-size: 14px;
-               -fx-font-weight: bold;
-               -fx-background-radius: 8;
-               -fx-cursor: hand;"/>
-
-
-    </VBox>
-
-    <Region VBox.vgrow="ALWAYS"/>
-
-    <!-- Lábléc -->
-    <Label text="ParkolóManager | SQLite adatbázis"
-           style="-fx-font-size: 12px;
-                  -fx-text-fill: #91A2B7;"/>
-
-</VBox>
+</HBox>

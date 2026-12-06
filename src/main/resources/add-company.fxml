@@ -1,74 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.AddCompanyController"
-      alignment="CENTER"
-      spacing="18"
-      prefWidth="500"
-      prefHeight="550"
-      style="-fx-background-color: #172438;">
+      prefWidth="560"
+      prefHeight="540"
+      style="-fx-background-color: #F8F8F9; -fx-font-family: 'Segoe UI';">
 
-    <padding>
-        <Insets top="30" right="40" bottom="30" left="40"/>
-    </padding>
+    <HBox alignment="CENTER_LEFT" spacing="14"
+          style="-fx-background-color: #09090B;">
+        <padding>
+            <Insets top="24" right="36" bottom="24" left="36"/>
+        </padding>
 
-    <Label text="ÚJ CÉG REGISZTRÁCIÓJA"
-           style="-fx-font-size: 24px;
-                  -fx-font-weight: bold;
-                  -fx-text-fill: white;"/>
+        <StackPane prefWidth="34" prefHeight="34"
+                   style="-fx-background-color: #FFFFFF; -fx-background-radius: 6;">
+            <Label text="P"
+                   style="-fx-text-fill: #09090B; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </StackPane>
 
-    <Label text="Add meg a cég parkolási adatait!"
-           style="-fx-text-fill: #AABBD0;"/>
-
-    <VBox spacing="6">
-        <Label text="Cég neve"
-               style="-fx-text-fill: white;"/>
-        <TextField fx:id="nameField"
-                   promptText="Cég neve"/>
-    </VBox>
-
-    <VBox spacing="6">
-        <Label text="Parkolóhelyek száma"
-               style="-fx-text-fill: white;"/>
-        <TextField fx:id="parkingSpaceField"
-                   promptText="Parkolóhelyek száma"/>
-    </VBox>
-
-    <VBox spacing="6">
-        <Label text="Mozgáskorlátozott helyek száma"
-               style="-fx-text-fill: white;"/>
-        <TextField fx:id="disabilitySpaceField"
-                   promptText="Mozgáskorlátozott helyek"/>
-    </VBox>
-
-    <VBox spacing="6">
-        <Label text="Óradíj (Ft/óra)"
-               style="-fx-text-fill: white;"/>
-        <TextField fx:id="priceField"
-                   promptText="Óradíj"/>
-    </VBox>
-
-    <HBox spacing="15" alignment="CENTER">
-
-        <Button text="Mégse"
-                onAction="#cancel"
-                prefWidth="120"
-                style="-fx-background-color: #64748B;
-                       -fx-text-fill: white;"/>
-
-        <Button text="Cég mentése"
-                onAction="#saveCompany"
-                prefWidth="150"
-                style="-fx-background-color: #168568;
-                       -fx-text-fill: white;
-                       -fx-font-weight: bold;"/>
-
+        <VBox spacing="2">
+            <Label text="ÚJ KONFIGURÁCIÓ"
+                   style="-fx-text-fill: #71717A; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+            <Label text="Új cég regisztrálása"
+                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </VBox>
     </HBox>
+
+    <VBox spacing="20" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="28" right="36" bottom="24" left="36"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Parkoló alapadatai"
+                   style="-fx-text-fill: #09090B; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <Label text="Add meg a cég nevét, a parkolóhelyek számát és az óradíjat."
+                   style="-fx-text-fill: #52525B; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <VBox spacing="16" VBox.vgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
+            <padding>
+                <Insets top="24" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <VBox spacing="6">
+                <Label text="Cég / Parkoló neve"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                <TextField fx:id="nameField"
+                           promptText="pl. Belvárosi Parkoló Kft."
+                           style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Összes parkolóhely"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <TextField fx:id="parkingSpaceField"
+                               promptText="pl. 120"
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Mozgáskorlátozott helyek"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <TextField fx:id="disabilitySpaceField"
+                               promptText="pl. 8"
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="6">
+                <Label text="Óradíj (Ft / óra)"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                <TextField fx:id="priceField"
+                           promptText="pl. 600"
+                           style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Mégse"
+                        onAction="#cancel"
+                        prefWidth="115"
+                        prefHeight="40"
+                        style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;"/>
+                <Button text="Cég mentése"
+                        onAction="#saveCompany"
+                        prefWidth="145"
+                        prefHeight="40"
+                        style="-fx-background-color: #09090B; -fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </VBox>
 
 </VBox>

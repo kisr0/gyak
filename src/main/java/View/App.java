@@ -18,8 +18,12 @@ public class App extends Application {
 
             System.out.println("2. FXML sikeresen betöltve!");
 
-            Scene scene = new Scene(root, 400, 300);
-            primaryStage.setTitle("Student MVC");
+            Scene scene = new Scene(root, 1000, 620);
+            primaryStage.setMinWidth(900);
+            primaryStage.setMinHeight(560);
+            primaryStage.setScene(scene);
+            primaryStage.centerOnScreen();
+            primaryStage.setTitle("parkM");
             primaryStage.setScene(scene);
 
             System.out.println("3. Abalk megjelenítése (show)...");
