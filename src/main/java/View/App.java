@@ -23,7 +23,7 @@ public class App extends Application {
             primaryStage.setMinHeight(560);
             primaryStage.setScene(scene);
             primaryStage.centerOnScreen();
-            primaryStage.setTitle("Student MVC");
+            primaryStage.setTitle("parkM");
             primaryStage.setScene(scene);
 
             System.out.println("3. Abalk megjelenítése (show)...");
