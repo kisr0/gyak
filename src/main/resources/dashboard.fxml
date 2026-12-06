@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -13,14 +14,14 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.DashboardController"
-      prefWidth="1000"
-      prefHeight="640"
+      prefWidth="1080"
+      prefHeight="680"
       style="-fx-background-color: #F8F8F9; -fx-font-family: 'Segoe UI';">
 
-    <HBox alignment="CENTER_LEFT" spacing="16"
+    <HBox alignment="CENTER_LEFT" spacing="12"
           style="-fx-background-color: #09090B;">
         <padding>
-            <Insets top="24" right="40" bottom="24" left="40"/>
+            <Insets top="22" right="36" bottom="22" left="36"/>
         </padding>
 
         <StackPane prefWidth="36" prefHeight="36"
@@ -33,89 +34,139 @@
             <Label text="IRÁNYÍTÓPULT"
                    style="-fx-text-fill: #71717A; -fx-font-size: 10px; -fx-font-weight: bold;"/>
             <Label fx:id="companyNameLabel" text="Cég neve"
-                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 20px; -fx-font-weight: bold;"/>
         </VBox>
 
         <Region HBox.hgrow="ALWAYS"/>
 
-        <Button text="Rendszám kereső"
+        <Button text="Kereső"
                 onAction="#openSearch"
-                prefHeight="40"
-                style="-fx-background-color: transparent; -fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #3F3F46; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 18 0 18; -fx-cursor: hand;"/>
+                prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: #3F3F46; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
 
-        <Button text="+ Autó behajtása"
+        <Button text="Kedvezmények"
+                onAction="#openDiscounts"
+                prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: #3F3F46; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
+
+        <Button text="Kedvezményezettek"
+                onAction="#openBeneficiaries"
+                prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: #3F3F46; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
+
+        <Button text="Beállítások"
+                onAction="#openSettings"
+                prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: #3F3F46; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
+
+        <Button text="+ Behajtás"
                 onAction="#openEntry"
-                prefHeight="40"
-                style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 18 0 18; -fx-cursor: hand;"/>
+                prefHeight="38"
+                style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;"/>
     </HBox>
 
-    <VBox spacing="24" VBox.vgrow="ALWAYS">
+    <VBox spacing="20" VBox.vgrow="ALWAYS">
         <padding>
-            <Insets top="32" right="40" bottom="32" left="40"/>
+            <Insets top="28" right="36" bottom="28" left="36"/>
         </padding>
 
-        <VBox spacing="4">
-            <Label text="Aktuális foglaltság és kapacitás"
-                   style="-fx-text-fill: #09090B; -fx-font-size: 16px; -fx-font-weight: bold;"/>
-            <Label text="A parkoló valós idejű adatai és érvényes díjszabása."
-                   style="-fx-text-fill: #52525B; -fx-font-size: 13px;"/>
+        <VBox spacing="10"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT">
+                <Label text="TELÍTETTSÉG"
+                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="occupancyPercentLabel" text="0.0%"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
+            </HBox>
+            <ProgressBar fx:id="occupancyProgressBar"
+                         progress="0.0"
+                         maxWidth="Infinity"
+                         prefHeight="10"
+                         style="-fx-accent: #09090B;"/>
         </VBox>
 
-        <GridPane hgap="20" vgap="20">
+        <GridPane hgap="18" vgap="18">
             <columnConstraints>
-                <ColumnConstraints percentWidth="50"/>
-                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.33"/>
+                <ColumnConstraints percentWidth="33.34"/>
             </columnConstraints>
 
-            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="10"
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="8"
                   style="-fx-background-color: #09090B; -fx-border-color: #09090B; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
                 <padding>
-                    <Insets top="24" right="28" bottom="24" left="28"/>
+                    <Insets top="22" right="24" bottom="22" left="24"/>
                 </padding>
                 <Label text="SZABAD PARKOLÓHELYEK"
                        style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #A1A1AA;"/>
                 <Label fx:id="freeSpacesLabel" text="0"
-                       style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+                       style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
             </VBox>
 
-            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="10"
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="8"
                   style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
                 <padding>
-                    <Insets top="24" right="28" bottom="24" left="28"/>
+                    <Insets top="22" right="24" bottom="22" left="24"/>
                 </padding>
                 <Label text="AKTÍVAN PARKOLÓ AUTÓK"
                        style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
                 <Label fx:id="occupiedSpacesLabel" text="0"
-                       style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
+                       style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
             </VBox>
 
-            <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="10"
+            <VBox GridPane.columnIndex="2" GridPane.rowIndex="0" spacing="8"
                   style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
                 <padding>
-                    <Insets top="24" right="28" bottom="24" left="28"/>
+                    <Insets top="22" right="24" bottom="22" left="24"/>
                 </padding>
                 <Label text="ÖSSZES KAPACITÁS"
                        style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
                 <Label fx:id="totalSpacesLabel" text="0"
-                       style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
+                       style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
             </VBox>
 
-            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="10"
+            <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="8"
                   style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
                 <padding>
-                    <Insets top="24" right="28" bottom="24" left="28"/>
+                    <Insets top="22" right="24" bottom="22" left="24"/>
+                </padding>
+                <Label text="NAPI BEVÉTEL"
+                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
+                <Label fx:id="dailyRevenueLabel" text="0 Ft"
+                       style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
+            </VBox>
+
+            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="8"
+                  style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
+                <padding>
+                    <Insets top="22" right="24" bottom="22" left="24"/>
+                </padding>
+                <Label text="NAPI KIHAJTÁSOK"
+                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
+                <Label fx:id="dailyCheckoutLabel" text="0 db"
+                       style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
+            </VBox>
+
+            <VBox GridPane.columnIndex="2" GridPane.rowIndex="1" spacing="8"
+                  style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
+                <padding>
+                    <Insets top="22" right="24" bottom="22" left="24"/>
                 </padding>
                 <Label text="MOZGÁSKORLÁTOZOTT HELYEK"
                        style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
                 <Label fx:id="disabilitySpacesLabel" text="0"
-                       style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
+                       style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
             </VBox>
 
-            <HBox GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2"
+            <HBox GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="3"
                   alignment="CENTER_LEFT"
                   style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
                 <padding>
-                    <Insets top="22" right="28" bottom="22" left="28"/>
+                    <Insets top="20" right="24" bottom="20" left="24"/>
                 </padding>
                 <VBox spacing="4">
                     <Label text="DÍJSZABÁS"
@@ -125,7 +176,7 @@
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="priceLabel" text="0 Ft / óra"
-                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #09090B;"/>
             </HBox>
         </GridPane>
     </VBox>

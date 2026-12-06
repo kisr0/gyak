@@ -4,112 +4,149 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.SettingsController"
-      alignment="CENTER"
-      spacing="13"
-      prefWidth="460"
-      prefHeight="760"
-      style="-fx-background-color: #172438;">
+      prefWidth="560"
+      prefHeight="660"
+      style="-fx-background-color: #F8F8F9; -fx-font-family: 'Segoe UI';">
 
-    <padding>
-        <Insets top="25" right="35" bottom="25" left="35"/>
-    </padding>
+    <HBox alignment="CENTER_LEFT" spacing="14"
+          style="-fx-background-color: #09090B;">
+        <padding>
+            <Insets top="24" right="36" bottom="24" left="36"/>
+        </padding>
 
-    <Label text="Parkoló beállítások"
-           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <StackPane prefWidth="34" prefHeight="34"
+                   style="-fx-background-color: #FFFFFF; -fx-background-radius: 6;">
+            <Label text="P"
+                   style="-fx-text-fill: #09090B; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </StackPane>
 
-    <VBox spacing="7">
-        <Label text="Óradíj (Ft / óra)"
-               style="-fx-text-fill: #AABBD0;"/>
+        <VBox spacing="2">
+            <Label text="KONFIGURÁCIÓ"
+                   style="-fx-text-fill: #71717A; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+            <Label text="Parkoló beállítások"
+                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
 
-        <TextField fx:id="priceField"
-                   promptText="Óradíj"
-                   prefHeight="40"/>
+    <VBox spacing="18" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="24" right="36" bottom="24" left="36"/>
+        </padding>
+
+        <VBox spacing="14" VBox.vgrow="ALWAYS"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #E4E4E7; -fx-border-width: 1; -fx-background-radius: 10; -fx-border-radius: 10;">
+            <padding>
+                <Insets top="22" right="24" bottom="22" left="24"/>
+            </padding>
+
+            <Label text="ALAPADATOK"
+                   style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
+
+            <HBox spacing="14">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Óradíj (Ft / óra)"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <TextField fx:id="priceField"
+                               promptText="Óradíj"
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Összes hely"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <TextField fx:id="parkingSpaceField"
+                               promptText="Összes hely"
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Mozgáskorl."
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <TextField fx:id="disabilitySpaceField"
+                               promptText="Mozgáskorl."
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <Label text="IDŐSZAKOS AKCIÓ"
+                   style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #71717A;"/>
+
+            <HBox spacing="14">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Akció kezdete – dátum"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <DatePicker fx:id="actionStartDatePicker"
+                                promptText="Kezdő dátum"
+                                maxWidth="Infinity"
+                                prefHeight="38"/>
+                </VBox>
+
+                <VBox spacing="6" prefWidth="140">
+                    <Label text="Időpont (HH:mm)"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <TextField fx:id="actionStartTimeField"
+                               promptText="pl. 23:00"
+                               prefHeight="38"
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 12 0 12; -fx-font-size: 13px;"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="14">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Akció vége – dátum"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <DatePicker fx:id="actionEndDatePicker"
+                                promptText="Befejező dátum"
+                                maxWidth="Infinity"
+                                prefHeight="38"/>
+                </VBox>
+
+                <VBox spacing="6" prefWidth="140">
+                    <Label text="Időpont (HH:mm)"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                    <TextField fx:id="actionEndTimeField"
+                               promptText="pl. 06:00"
+                               prefHeight="38"
+                               style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 12 0 12; -fx-font-size: 13px;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="6">
+                <Label text="Akciós óradíj (Ft / óra)"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27272A;"/>
+                <TextField fx:id="actionPriceField"
+                           promptText="Akciós óradíj"
+                           style="-fx-background-color: #FFFFFF; -fx-text-fill: #09090B; -fx-border-color: #D4D4D8; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 9 12 9 12; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator/>
+
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Button text="Akció törlése"
+                        onAction="#clearAction"
+                        prefHeight="40"
+                        style="-fx-background-color: #FFFFFF; -fx-text-fill: #B91C1C; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #FECACA; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Mentés"
+                        onAction="#saveSettings"
+                        prefWidth="140"
+                        prefHeight="40"
+                        style="-fx-background-color: #09090B; -fx-text-fill: #FFFFFF; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
     </VBox>
-
-    <VBox spacing="7">
-        <Label text="Összes parkolóhely"
-               style="-fx-text-fill: #AABBD0;"/>
-
-        <TextField fx:id="parkingSpaceField"
-                   promptText="Parkolóhelyek száma"
-                   prefHeight="40"/>
-    </VBox>
-
-    <VBox spacing="7">
-        <Label text="Mozgáskorlátozott helyek"
-               style="-fx-text-fill: #AABBD0;"/>
-
-        <TextField fx:id="disabilitySpaceField"
-                   promptText="Mozgáskorlátozott helyek"
-                   prefHeight="40"/>
-    </VBox>
-
-    <Label text="Időszakos akció"
-           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #22C55E;"/>
-
-    <VBox spacing="7">
-        <Label text="Akció kezdete – dátum"
-               style="-fx-text-fill: #AABBD0;"/>
-
-        <DatePicker fx:id="actionStartDatePicker"
-                    promptText="Kezdő dátum"
-                    prefHeight="40"
-                    />
-    </VBox>
-
-    <VBox spacing="7">
-        <Label text="Akció kezdete – időpont"
-               style="-fx-text-fill: #AABBD0;"/>
-
-        <TextField fx:id="actionStartTimeField"
-                   promptText="Például: 23:00"
-                   prefHeight="40"/>
-    </VBox>
-
-    <VBox spacing="7">
-        <Label text="Akció vége – dátum"
-               style="-fx-text-fill: #AABBD0;"/>
-
-        <DatePicker fx:id="actionEndDatePicker"
-                    promptText="Befejező dátum"
-                    prefHeight="40"
-                    />
-    </VBox>
-
-    <VBox spacing="7">
-        <Label text="Akció vége – időpont"
-               style="-fx-text-fill: #AABBD0;"/>
-
-        <TextField fx:id="actionEndTimeField"
-                   promptText="Például: 06:00"
-                   prefHeight="40"/>
-    </VBox>
-
-    <VBox spacing="7">
-        <Label text="Akciós óradíj (Ft / óra)"
-               style="-fx-text-fill: #AABBD0;"/>
-
-        <TextField fx:id="actionPriceField"
-                   promptText="Akciós óradíj"
-                   prefHeight="40"/>
-    </VBox>
-
-    <Button text="Akció törlése"
-            onAction="#clearAction"
-            prefWidth="180"
-            prefHeight="40"
-            style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
-
-    <Button text="Mentés"
-            onAction="#saveSettings"
-            prefWidth="180"
-            prefHeight="45"
-            style="-fx-background-color: #22C55E; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
 </VBox>

@@ -12,7 +12,7 @@
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controller.SelectCompanyController"
-      prefWidth="700"
+      prefWidth="720"
       prefHeight="540"
       style="-fx-background-color: #F8F8F9; -fx-font-family: 'Segoe UI';">
 
@@ -58,10 +58,14 @@
                       style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 13px;"/>
         </VBox>
 
-        <HBox alignment="CENTER_RIGHT" spacing="12">
+        <HBox alignment="CENTER_LEFT" spacing="12">
             <padding>
                 <Insets top="4" right="0" bottom="0" left="0"/>
             </padding>
+            <Button text="Cég törlése"
+                    onAction="#deleteCompany"
+                    prefHeight="40"
+                    style="-fx-background-color: #FFFFFF; -fx-text-fill: #B91C1C; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #FECACA; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Vissza"
                     onAction="#cancel"
