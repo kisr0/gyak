@@ -93,7 +93,7 @@ class CompanyValidatorTest {
         Optional<String> err = CompanyValidator
                 .validateCompanyData("", 0, 0, -1);
         assertTrue(err.isPresent());
-        assertTrue(err.get().contains("név"));
+        assertTrue(err.get().contains("neve"));
     }
 
     @Test
